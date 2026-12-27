@@ -16,18 +16,19 @@ export default function HomePage() {
               Super Bowl <span>Prop Sheet</span>
             </h1>
             <p>
-              Predict the coin toss, halftime surprises, and more. Invite friends with a unique
-              group link and watch everyone’s scores update live.
+              Make your picks from the opening coin toss to the color of the Gatorade shower.
+              Invite friends with a unique group link and watch scores update live.
             </p>
             <HomeActions />
           </div>
           <Image
-            className={s.mascot}
-            src="/images/kickoff.svg"
-            alt=""
+            className={s.shower}
+            src="/images/football-and-cooler.webp"
+            alt="A football spirals past an orange cooler as blue Gatorade splashes to the side."
             width={600}
             height={500}
-            priority
+            sizes="(max-width: 420px) 88vw, (max-width: 760px) 370px, (max-width: 1168px) 48vw, 548px"
+            preload
           />
         </section>
         <section className={s.prize}>

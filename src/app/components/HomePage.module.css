@@ -51,10 +51,10 @@
 .actions a + a {
   border: 1.5px solid #cbc3e4;
 }
-.mascot {
-  width: 104%;
+.shower {
+  width: 96%;
   height: auto;
-  margin-left: -2%;
+  justify-self: center;
 }
 .prize {
   background: var(--accent);
@@ -190,6 +190,27 @@
   font-weight: 780;
   float: none;
 }
+.sample input[value='Yellow'] + span {
+  --drink: #ffdb38;
+}
+.sample input[value='Orange'] + span {
+  --drink: #ff802e;
+}
+.sample input[value='Blue'] + span {
+  --drink: #16b9ff;
+}
+.sample input[value='Purple'] + span {
+  --drink: #9460f2;
+}
+.sample :is(input[value='Yellow'], input[value='Orange'], input[value='Blue'], input[value='Purple']) + span::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: var(--drink);
+  border: 1.5px solid var(--ink);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+}
 .sample p {
   margin: 18px 0 10px;
   font-size: 13px;
@@ -241,7 +262,7 @@
     padding-inline: 12px;
     gap: 6px;
   }
-  .mascot {
+  .shower {
     width: min(88%, 370px);
     margin: 14px auto 0;
   }

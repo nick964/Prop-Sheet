@@ -8,6 +8,7 @@ import { practice } from './practice'
 import s from './HomePage.module.css'
 
 const samples = [
+  { ...practice[4].questions[2], text: 'What color Gatorade will they dump on the winning coach?' },
   practice[0].questions[0], // Coin toss
   practice[1].questions[2], // First-half points
   practice[3].questions[3], // Halftime fireworks
