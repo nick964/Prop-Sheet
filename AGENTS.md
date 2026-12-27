@@ -23,6 +23,10 @@ Firebase replaced the Java API and next-auth. See the README for the data layout
 
 Email links are the main way in, with Google and passwords as alternatives. A link lands on `/welcome`, which finishes the login and asks new players for a name. `src/lib/next.ts` lists the pages a login may return to, so add new destinations there.
 
+## Dependencies
+
+Keep the `jose` 5 override in `package.json`. Vercel can't `require()` ES modules, so `jwks-rsa` with `jose` 6 makes every API route return an empty 500 there, even though it works locally.
+
 ## Verification
 
 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. Run `npm run test:load` after touching kickoff, scoring, or snapshots. `npm run emulators` with `npm run dev` gives a full local game, including an admin account.
