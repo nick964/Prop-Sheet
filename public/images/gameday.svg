@@ -2,7 +2,7 @@
   <view id="phone" viewBox="130 -24 440 288"/>
   <defs>
     <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
-      <circle cx="3" cy="3" r="1.6" fill="#11151b"/>
+      <circle cx="3" cy="3" r="1.6" fill="#231747"/>
     </pattern>
     <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".68" stop-color="white"/></linearGradient>
     <mask id="screen"><path fill="url(#fade)" d="M0 -30H660V270H0z"/></mask>
@@ -13,16 +13,16 @@
   </defs>
   <g mask="url(#screen)">
     <path fill="url(#dots)" opacity=".19" d="M0 -30h660v300H0z"/>
-    <path fill="#ffce32" d="M0 0H433L28 82L295 62L60 151L260 129L0 240Z"/>
-    <path fill="#fff2bf" d="M50 240L660 28V65L205 224L660 99V149L357 240Z"/>
-    <path fill="#12151a" d="M29 270L660 63V82L127 270ZM150 270L660 105V270Z"/>
-    <path fill="#ffce32" d="M262 264L660 160V197Z"/>
+    <path fill="#ff8762" d="M0 0H433L28 82L295 62L60 151L260 129L0 240Z"/>
+    <path fill="#f1edff" d="M50 240L660 28V65L205 224L660 99V149L357 240Z"/>
+    <path fill="#6335e8" d="M29 270L660 63V82L127 270ZM150 270L660 105V270Z"/>
+    <path fill="#ff8762" d="M262 264L660 160V197Z"/>
     <path fill="url(#dots)" opacity=".75" d="M388 240L660 159V194Z"/>
-    <path fill="#ffce32" d="M476 162L660 121V94L491 143ZM476 102L660 16V30Z"/>
-    <path fill="#14171d" d="M503 90L660 6V14Z"/>
+    <path fill="#ff8762" d="M476 162L660 121V94L491 143ZM476 102L660 16V30Z"/>
+    <path fill="#231747" d="M503 90L660 6V14Z"/>
     <path fill="#fff" d="M548 240L660 214V223ZM383 197L545 145L438 192Z"/>
   </g>
-  <g stroke="#13171d" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#231747" stroke-linecap="round" stroke-linejoin="round">
     <path stroke-width="3.5" stroke-dasharray="9 10" d="M63 184C150 192 224 107 193 77C166 51 144 123 204 109C252 98 251 44 297 35"/>
     <path stroke-width="4" d="M278 26L299 34L288 53"/>
     <use xlink:href="#cross" transform="translate(137 123) rotate(-11)"/>
@@ -38,34 +38,34 @@
   </g>
   <g transform="translate(-5 6) rotate(-10 400 120)">
     <!-- Shell and neck padding -->
-    <path d="M309 107C309 51 354 12 414 12C476 12 514 55 514 115Q514 150 494 177L459 174L438 204Q433 211 421 208L372 187Q357 182 349 156L335 129Z" fill="#101319" stroke="#101319" stroke-width="8" stroke-linejoin="round"/>
-    <path d="M314 88Q330 17 411 16Q467 15 495 64Q464 35 414 37Q359 39 314 88Z" fill="#41454b"/>
+    <path d="M309 107C309 51 354 12 414 12C476 12 514 55 514 115Q514 150 494 177L459 174L438 204Q433 211 421 208L372 187Q357 182 349 156L335 129Z" fill="#231747" stroke="#231747" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M314 88Q330 17 411 16Q467 15 495 64Q464 35 414 37Q359 39 314 88Z" fill="#6335e8"/>
     <path d="M325 68Q350 24 406 20Q370 25 342 56Z" fill="#fff"/>
-    <path d="M310 105Q320 44 383 19L401 15Q353 29 331 101ZM334 98Q349 43 403 16Q354 46 342 97Z" fill="#ffce32"/>
+    <path d="M310 105Q320 44 383 19L401 15Q353 29 331 101ZM334 98Q349 43 403 16Q354 46 342 97Z" fill="#ff8762"/>
     <path d="M391 19Q336 45 320 104L326 98Q338 45 391 19Z" fill="#fff"/>
-    <path d="M364 69Q409 22 472 51Q425 36 364 69Z" fill="#53565b"/>
-    <path d="M497 74Q526 127 493 172L460 168L441 187Q480 146 497 74Z" fill="#353940"/>
+    <path d="M364 69Q409 22 472 51Q425 36 364 69Z" fill="#9983fc"/>
+    <path d="M497 74Q526 127 493 172L460 168L441 187Q480 146 497 74Z" fill="#493095"/>
     <path d="M505 103Q509 143 492 168L482 165Q501 144 505 103Z" fill="#f1f2ee"/>
-    <path d="M397 183L428 197L459 159L437 201Q431 207 425 204Z" fill="#ffce32"/>
+    <path d="M397 183L428 197L459 159L437 201Q431 207 425 204Z" fill="#ff8762"/>
     <g transform="translate(435 99) scale(1.24)">
       <use xlink:href="#star" fill="#fff"/>
-      <path d="M0 -21L5 -6L21 -6L8 3L13 19L0 9L-13 19L-8 3L-21 -6L-5 -6Z" fill="#ffce32"/>
+      <path d="M0 -21L5 -6L21 -6L8 3L13 19L0 9L-13 19L-8 3L-21 -6L-5 -6Z" fill="#ff8762"/>
     </g>
-    <path d="M307 115Q335 106 366 108L380 150L355 164L338 147L306 139Z" fill="#ffce32"/>
-    <path d="M308 112L357 106Q370 105 375 122L382 146L370 159L361 123L308 127Z" fill="#51545a"/>
-    <path fill="#fff" stroke="#11151b" stroke-width="4" d="M300 103L346 97Q352 97 354 110L307 118Q295 119 300 103Z"/>
-    <circle cx="411" cy="150" r="13" fill="#46494f"/>
-    <circle cx="412" cy="151" r="10" fill="#060809"/>
-    <circle cx="412" cy="151" r="5" fill="#ffce32"/>
+    <path d="M307 115Q335 106 366 108L380 150L355 164L338 147L306 139Z" fill="#ff8762"/>
+    <path d="M308 112L357 106Q370 105 375 122L382 146L370 159L361 123L308 127Z" fill="#583baf"/>
+    <path fill="#fff" stroke="#231747" stroke-width="4" d="M300 103L346 97Q352 97 354 110L307 118Q295 119 300 103Z"/>
+    <circle cx="411" cy="150" r="13" fill="#7554e3"/>
+    <circle cx="412" cy="151" r="10" fill="#231747"/>
+    <circle cx="412" cy="151" r="5" fill="#ff8762"/>
     <path d="M486 165Q444 167 414 192L397 182L389 152L399 144L408 177Q447 158 486 165Z" fill="white"/>
     <!-- Steel face guard -->
     <g stroke-linejoin="round" stroke-linecap="round">
-      <use xlink:href="#cage" stroke="#101319" stroke-width="10"/>
+      <use xlink:href="#cage" stroke="#231747" stroke-width="10"/>
       <use xlink:href="#cage" stroke="#ecece8" stroke-width="3.5"/>
-      <path d="M398 125L383 142L403 182L433 193" stroke="#101319" stroke-width="14"/>
-      <path d="M398 125L383 142L403 182L433 193" stroke="#ffce32" stroke-width="6"/>
+      <path d="M398 125L383 142L403 182L433 193" stroke="#231747" stroke-width="14"/>
+      <path d="M398 125L383 142L403 182L433 193" stroke="#ff8762" stroke-width="6"/>
     </g>
-    <g stroke="#101319" stroke-width="4" fill="white">
+    <g stroke="#231747" stroke-width="4" fill="white">
       <rect x="383" y="105" width="20" height="27" rx="7" transform="rotate(-16 393 119)"/>
       <circle cx="393" cy="118" r="3"/>
       <circle cx="431" cy="191" r="8"/>

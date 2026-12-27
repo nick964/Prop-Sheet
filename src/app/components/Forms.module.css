@@ -65,10 +65,13 @@
   font-size: 15px;
   min-height: 48px;
   font-weight: 690;
-  background: var(--gold);
+}
+.submitButton {
+  background: var(--accent);
+  color: white;
 }
 .submitButton:hover {
-  background: #ffc000;
+  background: var(--accent-hover);
 }
 .socialButton {
   border: 1px solid #d8dbe0;

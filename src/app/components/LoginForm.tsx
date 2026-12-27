@@ -22,7 +22,9 @@ const validationSchema = Yup.object({
 export default function LoginForm() {
   const router = useRouter()
   const destination = safeNext(useSearchParams().get('next'))
-  const invite = destination.match(/^\/signup\?groupid=/) ? destination : '/signup'
+  const signup = destination.startsWith('/signup?groupid=')
+    ? destination
+    : '/signup?next=' + encodeURIComponent(destination)
   const [error, setError] = useState('')
   const [usePassword, setUsePassword] = useState(false)
   const done = () => router.push(destination)
@@ -90,7 +92,7 @@ export default function LoginForm() {
               </div>
               <GoogleButton done={done} fail={setError} />
               <div className={styles.signupLink}>
-                Don&apos;t have an account? <Link href={invite}>Sign up</Link>
+                Don&apos;t have an account? <Link href={signup}>Sign up</Link>
               </div>
               {usePassword && (
                 <div className={styles.signupLink}>

@@ -20,7 +20,7 @@
   margin: 0;
 }
 .score {
-  background: var(--gold);
+  background: var(--mint);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px 4px;
@@ -110,7 +110,7 @@
 }
 .rank svg {
   font-size: 22px;
-  color: #af7300;
+  color: var(--accent);
 }
 .answers div {
   display: flex;

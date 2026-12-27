@@ -2,7 +2,7 @@
   padding-top: 16px;
 }
 .banner {
-  background: var(--gold) url(/images/gameday.svg) right -20vw center / auto 100% no-repeat;
+  background: var(--mint) url(/images/gameday.svg) right -20vw center / auto 100% no-repeat;
   overflow: hidden;
   border-radius: 16px;
   padding: 18px;
@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, var(--gold) 46%, transparent 57%);
+  background: linear-gradient(90deg, var(--mint) 46%, transparent 57%);
 }
 .badge,
 .meta,
@@ -99,7 +99,7 @@
   overflow: hidden;
 }
 .bar div {
-  background: var(--gold);
+  background: var(--accent);
   height: 100%;
   border-radius: inherit;
   transition: width 0.2s;
@@ -237,9 +237,9 @@
   transform: scale(0.98);
 }
 .options input:checked + span {
-  border-color: #e8af00;
-  box-shadow: inset 0 0 0 1px #e8af00;
-  background: #fff4cb;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--lavender);
 }
 .tick {
   display: none;
@@ -408,7 +408,7 @@
     border-radius: 20px;
   }
   .banner::before {
-    background: linear-gradient(90deg, var(--gold) 53%, transparent 64%);
+    background: linear-gradient(90deg, var(--mint) 53%, transparent 64%);
   }
   .grid {
     display: grid;
@@ -466,7 +466,7 @@
     background: var(--paper);
   }
   .progress button[aria-current] {
-    background: var(--gold);
+    background: var(--mint);
     color: var(--ink);
     font-weight: 720;
   }
@@ -598,7 +598,7 @@
     background-position: right calc(11vw - 142px) center;
   }
   .banner:before {
-    background: linear-gradient(90deg, var(--gold) 58%, transparent 67%);
+    background: linear-gradient(90deg, var(--mint) 58%, transparent 67%);
   }
 }
 

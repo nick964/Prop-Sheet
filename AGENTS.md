@@ -2,11 +2,11 @@
 
 ## Design direction
 
-The owner liked the mobile-first redesign. Prioritize how quickly players can fill out a sheet on a phone. Keep large answer targets, sticky mobile progress and navigation, automatic drafts, Quick Pick with undo, and review before locking in picks. The desktop layout uses a progress sidebar. The visual style pairs black and gold with Anton headings, Inter body text, and custom football illustrations.
+The owner liked the mobile-first redesign. Prioritize how quickly players can fill out a sheet on a phone. Keep large answer targets, sticky mobile progress and navigation, automatic drafts, Quick Pick with undo, and review before locking in picks. The desktop layout uses a progress sidebar. The visual style pairs violet, mint, and coral with Anton headings, Inter body text, and custom football illustrations.
 
 ## How the sheet works
 
-- The homepage uses 24 practice props from `src/app/components/practice.ts` based on Super Bowl LIX. Practice picks stay on the device and never count toward group scores.
+- The homepage explains the game and previews sample props. `/practice` uses 24 practice props from `src/app/components/practice.ts` based on Super Bowl LIX. Practice picks stay on the device and never count toward group scores.
 - Real entries start at `/profile` → `/submit/[groupId]`. Both experiences use `SubmitForm.tsx`, `PickOptions.tsx`, and `Sheet.module.css`. Real drafts are scoped to the player and group in local storage.
 - Keep the original answer codes (`Y`, `N`, `O`, `U`) when saving picks. Players follow results at `/track/[groupId]`. Admins enter official answers at `/admin` and edit props at `/admin/questions`.
 

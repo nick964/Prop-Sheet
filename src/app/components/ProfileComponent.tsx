@@ -61,7 +61,7 @@ export default function ProfileComponent() {
           <p>
             Create a group to get an invite link for friends, or open an invite link someone sent you.
           </p>
-          <Link href="/" className="action secondary">
+          <Link href="/practice" className="action secondary">
             Try a practice sheet
           </Link>
         </div>

@@ -9,8 +9,8 @@ import Footer from './components/Footer'
 import { Analytics } from '@vercel/analytics/react'
 
 export const metadata: Metadata = {
-  title: 'PropSheet | Super Bowl Prop Tracker',
-  description: 'Make your Super Bowl picks, play with friends and follow your scores live.',
+  title: 'Super Bowl Prop Sheet | PropSheet',
+  description: 'Invite friends with a unique group link, make your Super Bowl picks, and track scores live. The top sheet across all groups wins $50.',
 }
 
 // Nothing here depends on who is visiting, so every page can be served from the CDN.

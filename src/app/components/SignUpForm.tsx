@@ -34,13 +34,15 @@ const fields = [
 export default function SignUpForm() {
   const router = useRouter()
   const { user, loading } = useSession()
-  const groupId = useSearchParams().get('groupid') || ''
+  const params = useSearchParams()
+  const groupId = params.get('groupid') || ''
   const [group, setGroup] = useState<GroupPreview>()
   const [inviteError, setInviteError] = useState('')
   const [error, setError] = useState('')
   const [usePassword, setUsePassword] = useState(false)
   const [creating, setCreating] = useState(false)
-  const next = safeNext(groupId && '/signedup?groupid=' + groupId)
+  const next = safeNext(groupId ? '/signedup?groupid=' + groupId : params.get('next'))
+  const loginNext = groupId ? '/signup?groupid=' + groupId : next
   const done = () => router.push(next)
 
   useEffect(() => {
@@ -102,7 +104,7 @@ export default function SignUpForm() {
               )}
               <div className={styles.signupLink}>
                 Already registered?{' '}
-                <Link href={groupId ? '/login?next=' + encodeURIComponent('/signup?groupid=' + groupId) : '/login'}>
+                <Link href={'/login?next=' + encodeURIComponent(loginNext)}>
                   Log in
                 </Link>
               </div>

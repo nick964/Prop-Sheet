@@ -16,10 +16,10 @@ export default function NavBar() {
   const [open, setOpen] = useState(false)
   const links = [
     {
-      name: user ? 'Practice' : 'Prop sheet',
-      href: '/',
+      name: 'Practice',
+      href: '/practice',
       icon: FiClipboard,
-      active: path === '/',
+      active: path === '/practice',
     },
     {
       name: 'My groups',
@@ -91,7 +91,7 @@ export default function NavBar() {
           ) : loading ? null : (
             <>
               <Link href="/login">Log in</Link>
-              <Link className="action dark desktop-only" href="/signup">
+              <Link className="action desktop-only" href="/signup">
                 Sign up
               </Link>
             </>
