@@ -1,11 +1,11 @@
-"use client"
+import SubmitPage from '../../components/SubmitPage'
 
-// src/app/submit/[groupId].tsx
-import { usePathname, useRouter } from 'next/navigation';
-import ExampleComponent from '../../components/ExampleComponent';
+// Rendered once per group, then served from the CDN.
+export const dynamic = 'force-static'
+export const generateStaticParams = () => []
 
 export default function Page() {
-    const pathName = usePathname()
-    const groupId = pathName.split('/')[2];
-    return <ExampleComponent groupId={groupId} />
-  }
+  return (
+    <SubmitPage />
+  )
+}

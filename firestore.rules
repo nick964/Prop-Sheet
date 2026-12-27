@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The game state and prop sheet are public. The leaderboard shows names, so
+    // it needs a login. Browsers read these one document at a time.
+    match /live/{doc} {
+      allow get: if doc in ['game', 'questions'] || request.auth != null;
+    }
+    // Everything else, and every write, goes through the Next.js API.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

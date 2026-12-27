@@ -5,7 +5,7 @@ export interface QuestionSection {
 }
 
 export interface Question {
-    id: string,
+    id: string | number,
     text: string,
     questionType: string,
     lineValue: number | null,

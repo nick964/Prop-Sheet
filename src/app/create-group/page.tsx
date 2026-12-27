@@ -1,20 +1,15 @@
-import GroupForm from '../components/group-form';
-import { Container } from 'react-bootstrap';
+import GroupForm from '../components/group-form'
 
-export const metadata = {
-  title: 'Create a Group',
-}
+export const metadata = { title: 'Create a group | PropSheet' }
 
 export default function Page() {
   return (
-    <Container className="py-5">
-      <div className="text-center mb-5">
-        <h1 className="display-4 mb-3">Create Your Group</h1>
-        <p className="lead text-muted">
-          Create a group to start tracking Super Bowl props with friends and family
-        </p>
+    <div className="container py-4">
+      <div className="text-center mb-4">
+        <h1 className="page-title">Create a group</h1>
+        <p className="text-muted">Invite friends to make picks and follow the scores together.</p>
       </div>
       <GroupForm />
-    </Container>
-  );
+    </div>
+  )
 }

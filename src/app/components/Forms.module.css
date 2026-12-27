@@ -1,0 +1,115 @@
+.pageContainer {
+  margin: 36px auto;
+  max-width: 1080px;
+}
+.pageHeader {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.pageTitle {
+  font-size: clamp(29px, 4vw, 38px);
+  font-weight: 820;
+  letter-spacing: -0.05em;
+}
+.pageSubtitle {
+  font-size: 15px;
+  color: var(--muted);
+}
+.formCard {
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 4vw, 32px);
+  border-radius: 18px;
+  box-shadow: 0 4px 10px #24283104;
+}
+.formCard > :global(.card-body) {
+  padding: 0 !important;
+}
+.formGroup {
+  margin-bottom: 18px;
+}
+.formLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 660;
+  margin-bottom: 6px;
+}
+.formInput,
+.fileInput {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid #d8dbe0;
+  border-radius: 10px;
+  background: white;
+}
+.formInput:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.errorMessage {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #be2a2a;
+}
+.submitButton,
+.socialButton {
+  border-radius: 11px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  min-height: 48px;
+  font-weight: 690;
+  background: var(--gold);
+}
+.submitButton:hover {
+  background: #ffc000;
+}
+.socialButton {
+  border: 1px solid #d8dbe0;
+  background: white;
+}
+.socialButton:hover {
+  background: var(--paper);
+}
+.socialButtons {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.google svg {
+  color: #d64531;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.divider:before,
+.divider:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.signupLink {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.signupLink a,
+.signupLink button {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

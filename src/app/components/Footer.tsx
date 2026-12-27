@@ -1,23 +1,11 @@
-// Footer.tsx
-import Link from 'next/link';
-import React from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
+import Link from 'next/link'
 
-const Footer: React.FC = () => {
+export default function Footer() {
   return (
-    <footer className="mt-auto py-3 bg-light">
-      <Container>
-        <Row>
-          <Col className="text-center">
-            <span>Created by Nick Robinson - 2025 - nickr964@gmail.com</span><br />
-              <div className='termsCondish'>
-                <Link href="/terms-and-conditions"> Terms and Conditions</Link> | <Link href="/privacy-policy">Privacy Policy</Link>
-              </div>
-          </Col>
-        </Row>
-      </Container>
+    <footer className="wrap site-foot">
+      <a href="mailto:nickr964@gmail.com">© Nick Robinson</a>
+      <Link href="/terms">Terms</Link>
+      <Link href="/privacypolicy">Privacy</Link>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}

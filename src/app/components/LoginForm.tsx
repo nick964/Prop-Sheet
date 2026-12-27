@@ -1,59 +1,31 @@
-"use client";
+'use client'
 
-import React, { useState } from 'react';
-import { Formik, Form, Field, ErrorMessage } from 'formik';
-import { Container, Row, Col, Alert } from "react-bootstrap";
-import * as Yup from 'yup';
-import { signIn } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import styles from './LoginForm.module.css';
-import { FaTwitter, FaGoogle } from 'react-icons/fa';
-import Link from 'next/link';
+import { useState } from 'react'
+import { Formik, Form, Field, ErrorMessage } from 'formik'
+import { Container, Row, Col, Alert } from 'react-bootstrap'
+import * as Yup from 'yup'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { signInWithEmailAndPassword } from 'firebase/auth'
+import { clientAuth } from '@/lib/firebase'
+import { safeNext } from '@/lib/next'
+import { authMessage } from './authMessage'
+import EmailLinkForm from './EmailLinkForm'
+import GoogleButton from './GoogleButton'
+import styles from './Forms.module.css'
 
-interface LoginFormValues {
-  username: string;
-  password: string;
-}
+const validationSchema = Yup.object({
+  email: Yup.string().required('Email is required').email('Invalid email format'),
+  password: Yup.string().required('Password is required'),
+})
 
-const LoginForm: React.FC = () => {
-  const router = useRouter();
-  const [error, setError] = useState('');
-
-  const initialValues: LoginFormValues = {
-    username: '',
-    password: '',
-  };
-
-  const validationSchema = Yup.object().shape({
-    username: Yup.string()
-      .required('Email is required')
-      .email('Invalid email format'),
-    password: Yup.string()
-      .required('Password is required')
-      .min(6, 'Password must be at least 6 characters'),
-  });
-
-  const handleSubmit = async (values: LoginFormValues) => {
-    try {
-      const result = await signIn('credentials', {
-        username: values.username,
-        password: values.password,
-        redirect: false,
-      });
-
-      if (result?.error) {
-        setError('Invalid email or password');
-      } else {
-        router.push('/profile');
-      }
-    } catch (error) {
-      setError('An error occurred during login');
-    }
-  };
-
-  const handleSocialSignIn = async (provider: string) => {
-    await signIn(provider, { callbackUrl: '/profile' });
-  };
+export default function LoginForm() {
+  const router = useRouter()
+  const destination = safeNext(useSearchParams().get('next'))
+  const invite = destination.match(/^\/signup\?groupid=/) ? destination : '/signup'
+  const [error, setError] = useState('')
+  const [usePassword, setUsePassword] = useState(false)
+  const done = () => router.push(destination)
 
   return (
     <div className={styles.pageContainer}>
@@ -61,84 +33,74 @@ const LoginForm: React.FC = () => {
         <Row className="justify-content-center">
           <Col md={8} lg={6}>
             <div className={styles.pageHeader}>
-              <h1 className={styles.pageTitle}>Welcome Back</h1>
-              <p className={styles.pageSubtitle}>
-                Sign in to continue tracking your Super Bowl props
-              </p>
+              <h1 className={styles.pageTitle}>Welcome back</h1>
+              <p className={styles.pageSubtitle}>Log in to make picks and track your groups.</p>
             </div>
-
             <div className={styles.formCard}>
               {error && (
                 <Alert variant="danger" className="mb-4">
                   {error}
                 </Alert>
               )}
-
-              <Formik
-                initialValues={initialValues}
+              {!usePassword ? <EmailLinkForm next={destination} fail={setError} /> : <Formik
+                initialValues={{ email: '', password: '' }}
                 validationSchema={validationSchema}
-                onSubmit={handleSubmit}
+                onSubmit={async ({ email, password }) => {
+                  setError('')
+                  try {
+                    await signInWithEmailAndPassword(clientAuth(), email.trim(), password)
+                    done()
+                  } catch (error) {
+                    setError(authMessage(error))
+                  }
+                }}
               >
-                <Form>
-                  <div className={styles.formGroup}>
-                    <label htmlFor="username" className={styles.formLabel}>Email</label>
-                    <Field
-                      type="email"
-                      name="username"
-                      className={styles.formInput}
-                      placeholder="Enter your email"
-                    />
-                    <ErrorMessage name="username" component="div" className={styles.errorMessage} />
-                  </div>
-
-                  <div className={styles.formGroup}>
-                    <label htmlFor="password" className={styles.formLabel}>Password</label>
-                    <Field
-                      type="password"
-                      name="password"
-                      className={styles.formInput}
-                      placeholder="Enter your password"
-                    />
-                    <ErrorMessage name="password" component="div" className={styles.errorMessage} />
-                  </div>
-
-                  <button type="submit" className={styles.submitButton}>
-                    Sign In
-                  </button>
-                </Form>
-              </Formik>
-
-              <div className={styles.divider}>
-                <span className={styles.dividerText}>or continue with</span>
-              </div>
-
-              <div className={styles.socialButtons}>
-                <button
-                  onClick={() => handleSocialSignIn('twitter')}
-                  className={`${styles.socialButton} ${styles.twitter}`}
-                >
-                  <FaTwitter /> Continue with Twitter
-                </button>
-                <button
-                  onClick={() => handleSocialSignIn('google')}
-                  className={`${styles.socialButton} ${styles.google}`}
-                >
-                  <FaGoogle /> Continue with Google
+                {({ isSubmitting }) => (
+                  <Form>
+                    <div className={styles.formGroup}>
+                      <label htmlFor="email" className={styles.formLabel}>
+                        Email
+                      </label>
+                      <Field type="email" id="email" name="email" autoComplete="email" className={styles.formInput} />
+                      <ErrorMessage name="email" component="div" className={styles.errorMessage} />
+                    </div>
+                    <div className={styles.formGroup}>
+                      <label htmlFor="password" className={styles.formLabel}>
+                        Password
+                      </label>
+                      <Field
+                        type="password"
+                        id="password"
+                        name="password"
+                        autoComplete="current-password"
+                        className={styles.formInput}
+                      />
+                      <ErrorMessage name="password" component="div" className={styles.errorMessage} />
+                    </div>
+                    <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
+                      {isSubmitting ? 'Logging in…' : 'Log in'}
+                    </button>
+                  </Form>
+                )}
+              </Formik>}
+              <div className={styles.signupLink}>
+                <button type="button" onClick={() => { setUsePassword(!usePassword); setError('') }}>
+                  {usePassword ? 'Email me a login link instead' : 'Use a password instead'}
                 </button>
               </div>
-
+              <GoogleButton done={done} fail={setError} />
               <div className={styles.signupLink}>
-                Don&apos;t have an account? <Link href="/signup">Sign up</Link>
+                Don&apos;t have an account? <Link href={invite}>Sign up</Link>
               </div>
-              <div className={styles.signupLink}>
-                <Link href="/forgot-password">Forgot Password?</Link>
-              </div>
+              {usePassword && (
+                <div className={styles.signupLink}>
+                  <Link href="/forgot-password">Forgot password?</Link>
+                </div>
+              )}
             </div>
           </Col>
         </Row>
       </Container>
     </div>
-  );
-};
-
-export default LoginForm;
+  )
+}

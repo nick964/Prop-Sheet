@@ -1,177 +1,127 @@
-import React from 'react';
-import { Container, ListGroup, Image } from 'react-bootstrap';
-import { TrackingResponse } from '../models/tracking-response';
-import ResultsPage from '../components/ResultsWrapper';
-import styles from './LiveTracking.module.css';
+import { useMemo, useState } from 'react'
+import { FiCheckCircle, FiXCircle, FiClock } from 'react-icons/fi'
+import { rank, type GameState, type GroupBoard, type Section } from '@/lib/game'
+import { optionLabel } from './PickOptions'
+import GroupResults from './GroupResultsComponent'
+import s from './Results.module.css'
 
-interface Response {
-  questionText: string;
-  section: string;
-  answer: string;
-  correctAnswer: string;
-  className: string;
-  isCorrect: boolean;
-  correct: boolean;
-  lineValue: number;
-}
-
-interface LiveTrackingProps {
-  data: TrackingResponse | null;
-  gameStarted: boolean;
-  calculationFinished: boolean;
-  gameOver: boolean;
-}
-
-const LiveTracking: React.FC<LiveTrackingProps> = ({ 
-  data, 
-  gameStarted, 
-  calculationFinished, 
-  gameOver 
-}) => {
-  const sections: { [key: string]: Response[] } = {};
-  data?.responses.forEach((response) => {
-    if (!sections[response.section]) {
-      sections[response.section] = [];
-    }
-    sections[response.section].push(response);
-  });
-
-  const showDefaultIcon = (icon: string | null | undefined) => {
-    return icon || "/images/DefaultGroupIcon.png";
-  };
-
-  const getStatusText = () => {
-    if (gameOver) return "Game Over";
-    if (gameStarted) return "Game in Progress";
-    return "Game Not Started";
-  };
-
-  const getCalculationText = () => {
-    return calculationFinished 
-      ? "All answers entered! Results are in!"
-      : "Still waiting for all answers to be entered..";
-  };
+/** Works out every score on this device, so an official answer shows up as soon as it's entered. */
+export default function LiveTracking({ board, game, sections }: { board: GroupBoard; game: GameState; sections: Section[] }) {
+  const { group, me } = board
+  const [standings, setStandings] = useState(!me.submitted)
+  const ranked = useMemo(
+    () => rank(board.members.map((m, i) => ({ ...m, me: i === board.me.index, picks: i === board.me.index ? board.me.picks : m.picks })), game.answers),
+    [board, game.answers],
+  )
+  const mine = ranked.find((m) => m.me)!
+  const { started, ended, answers } = game
+  const final = ended && game.final
+  const live = started && !ended
+  const questions = sections.flatMap((part) => part.questions)
+  // Until the frozen picks arrive, other people's scores aren't known.
+  const ready = started && board.lockId === game.lockId
 
   return (
-    <div className={styles.pageWrapper}>
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <Image 
-            src="/images/SuperBowl_Header3.png"
-            alt="Super Bowl Header"
-            className={styles.headerImage}
-            fluid
+    <>
+      <div className={s.identity}>
+        <h1>{group.name}</h1>
+      </div>
+      {group.description && <p>{group.description}</p>}
+      {(group.groupCost > 0 || group.venmoLink) && (
+        <p>
+          {group.groupCost > 0 && <>Entry fee ${group.groupCost} </>}
+          {group.venmoLink && (
+            <a href={'https://venmo.com/' + group.venmoLink.replace('@', '')} target="_blank" rel="noreferrer">
+              Pay {group.venmoLink} on Venmo
+            </a>
+          )}
+        </p>
+      )}
+      <section className={s.score}>
+        <div role="status">
+          {final
+            ? 'Final results'
+            : ended
+              ? 'Scoring in progress'
+              : live
+                ? 'Live · Scores update instantly'
+                : me.submitted
+                  ? 'Picks locked · Waiting for kickoff'
+                  : 'Waiting for kickoff'}
+        </div>
+        <span>
+          <strong>{mine.score}</strong>Points
+        </span>
+        <span>
+          <strong>{ready && mine.rank ? '#' + mine.rank : '—'}</strong>Group rank
+        </span>
+        <span>
+          <strong>
+            {questions.filter((q) => answers[q.id]).length}/{questions.length}
+          </strong>
+          Scored
+        </span>
+        {ready && mine.rank === 1 && mine.score > 0 && <div>{final ? 'You won your group!' : 'You’re in the lead!'}</div>}
+      </section>
+      <div className={s.tabs}>
+        <button aria-pressed={!standings} onClick={() => setStandings(false)}>
+          My picks
+        </button>
+        <button aria-pressed={standings} onClick={() => setStandings(true)}>
+          {started ? 'Standings' : 'Members'}
+        </button>
+      </div>
+      {standings ? (
+        started && !ready ? (
+          <p role="status">Locking everyone’s picks…</p>
+        ) : (
+          <GroupResults
+            rows={ranked.map((m) => ({
+              name: m.name, icon: m.icon, me: m.me, rank: started ? m.rank : null, score: started ? m.score : null,
+              note: m.submitted ? 'Submitted' : started ? 'No entry' : 'Not submitted yet',
+            }))}
           />
-          <h1 className={`${styles.title} tracking`}>Live Submission Tracking</h1>
-        </div>
-
-        <div className={styles.groupSection}>
-          <div className={styles.groupHeader}>
-            <Image 
-              src={showDefaultIcon(data?.groupDetails?.icon)}
-              alt="Group Icon"
-              className={styles.groupIcon}
-            />
-            <div className={styles.groupInfo}>
-              <h2 className={styles.groupName}>{data?.groupDetails?.name}</h2>
-              {(data?.groupDetails?.venmo || data?.groupDetails?.cost) && (
-                <div className={styles.paymentInfo}>
-                  {data.groupDetails.cost > 0 && (
-                    <span className={styles.cost}>Entry Fee: ${data.groupDetails.cost}</span>
-                  )}
-                  {data.groupDetails.venmo && (
-                    <a 
-                      href={`https://venmo.com/${data.groupDetails.venmo.replace('@', '')}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.venmoLink}
-                    >
-                      Pay via Venmo: @{data.groupDetails.venmo}
-                    </a>
-                  )}
-                </div>
-              )}
-              {data?.groupDetails?.description && (
-                <p className={styles.groupDescription}>
-                  {data.groupDetails.description}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {(data?.position === 1 && gameOver && calculationFinished) && (
-            <div className={styles.winnerMessage}>
-              🏆 Congratulations! You are the winner!!
-            </div>
-          )}
-
-          {(data?.position === 1 && gameStarted && !gameOver) && (
-            <div className={styles.leadMessage}>
-              🌟 You are currently in the lead!
-            </div>
-          )}
-
-          <div className={styles.statusGrid}>
-            <div className={styles.statusCard}>
-              <div className={styles.statusLabel}>Game Status</div>
-              <div className={styles.statusValue}>{getStatusText()}</div>
-            </div>
-            <div className={styles.statusCard}>
-              <div className={styles.statusLabel}>Calculation Status</div>
-              <div className={styles.statusValue}>{getCalculationText()}</div>
-            </div>
-          </div>
-
-          <div className={styles.scoreSection}>
-            <div className={styles.scoreCard}>
-              <div className={styles.scoreLabel}>Group Position</div>
-              <div className={styles.scoreValue}>#{data?.position}</div>
-            </div>
-            <div className={styles.scoreCard}>
-              <div className={styles.scoreLabel}>Total Score</div>
-              <div className={styles.scoreValue}>{data?.totalScore}</div>
-            </div>
-          </div>
-
-          {(data?.groupDetails?.id !== null && data?.groupDetails.id !== undefined) && (
-            <ResultsPage groupId={data?.groupDetails.id} isGlobal={false} />
-          )}
-        </div>
-
-        <div className={styles.questionsGrid}>
-          {Object.entries(sections).map(([section, sectionResponses]) => (
-            <React.Fragment key={section}>
-              <h3 className={styles.sectionTitle}>{section}</h3>
-              {sectionResponses.map((response, index) => (
-                <div key={index} className={styles.questionCard}>
-                  <div className={styles.questionText}>
-                    {response.questionText}
-                    {response.lineValue && (
-                      <span className={styles.lineValue}>Line: {response.lineValue}</span>
+        )
+      ) : !me.submitted ? (
+        <p>No picks were submitted for this group.</p>
+      ) : (
+        sections.filter((part) => part.questions.length > 0).map((part) => (
+          <section key={part.id}>
+            <h2>{part.name}</h2>
+            <div className={'panel ' + s.answers}>
+              {part.questions.map((q) => {
+                const pick = me.picks[q.id]
+                const answer = answers[q.id]
+                return (
+                  <div key={q.id}>
+                    <strong>
+                      {q.text}
+                      {q.lineValue != null && !['O', 'U'].includes(pick) && ' (' + q.lineValue + ')'}
+                    </strong>
+                    <span>{pick ? 'You picked ' + optionLabel(pick, q.lineValue) : 'No pick'}</span>
+                    {!answer ? (
+                      <span>
+                        <FiClock />
+                        Pending
+                      </span>
+                    ) : pick === answer ? (
+                      <span className={s.hit}>
+                        <FiCheckCircle />
+                        Correct
+                      </span>
+                    ) : (
+                      <span className={s.miss}>
+                        <FiXCircle />
+                        Result · {optionLabel(answer, q.lineValue)}
+                      </span>
                     )}
                   </div>
-                  <div className={styles.answerGrid}>
-                    <div className={styles.answerRow}>
-                      <span className={styles.answerLabel}>Your Answer:</span>{' '}
-                      <span className={response.correctAnswer ? (response.isCorrect ? styles.correct : styles.incorrect) : styles.pending}>
-                        {response.answer}
-                      </span>
-                    </div>
-                    <div className={styles.answerRow}>
-                      <span className={styles.answerLabel}>Correct Answer:</span>{' '}
-                      <span className={response.correctAnswer ? styles.correct : styles.pending}>
-                        {response.correctAnswer || 'Pending...'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default LiveTracking;
+                )
+              })}
+            </div>
+          </section>
+        ))
+      )}
+    </>
+  )
+}

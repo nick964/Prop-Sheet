@@ -1,0 +1,12 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "members", "fieldPath": "picks", "indexes": [] },
+    { "collectionGroup": "boards", "fieldPath": "data", "indexes": [] },
+    { "collectionGroup": "snapshots", "fieldPath": "data", "indexes": [] },
+    { "collectionGroup": "parts", "fieldPath": "data", "indexes": [] },
+    { "collectionGroup": "live", "fieldPath": "sections", "indexes": [] },
+    { "collectionGroup": "live", "fieldPath": "answers", "indexes": [] },
+    { "collectionGroup": "live", "fieldPath": "entries", "indexes": [] }
+  ]
+}

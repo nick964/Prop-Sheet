@@ -1,8 +1,7 @@
-"use client"
+import AdminComponent from '../components/AdminComponent'
 
-// src/app/submit/[groupId].tsx
-import AdminPage from '../components/AdminComponent';
+export const metadata = { title: 'Game control | PropSheet' }
 
 export default function Page() {
-    return <AdminPage/>
-  }
+  return <AdminComponent />
+}

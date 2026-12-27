@@ -1,7 +1,7 @@
 
 
 export interface AnswerDto {
-    questionId: string | null;
+    questionId: string | number;
     answer: string | null;
   }
 

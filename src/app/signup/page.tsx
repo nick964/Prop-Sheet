@@ -1,25 +1,12 @@
-import  SignupForm from '../components/SignUpForm';
+import { Suspense } from 'react'
+import SignUpForm from '../components/SignUpForm'
 
-export const metadata = {
-    title: 'Signup',
-  }
+export const metadata = { title: 'Sign up | PropSheet' }
 
-export default async function Page({
-    params,
-    searchParams,
-  }: {
-    params: { slug: string };
-    searchParams?: { [key: string]: string | string[] | undefined };
-  }) {
-      // Handle groupId as a string, default to empty string if undefined
-      const groupId = typeof searchParams?.groupid === 'string' 
-      ? searchParams.groupid 
-      : '';
-
-      console.log(groupId);
-
-    return (
-        <SignupForm groupId={groupId}/>
-    )
-    
+export default function Page() {
+  return (
+    <Suspense>
+      <SignUpForm />
+    </Suspense>
+  )
 }
